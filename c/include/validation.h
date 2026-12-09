@@ -3,6 +3,6 @@
 
 #include <stdbool.h>
 
-bool isPositiveIntegerWithZero(char input[]);
+bool is_positive_integer_with_zero(char input[]);
 
 #endif

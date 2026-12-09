@@ -9,25 +9,29 @@ DataStructure/
 ├── c/                    # C implementations
 │   ├── include/          # Shared headers (.h): declarations, macros, include guards
 │   ├── lib/              # Shared implementations (.c) of the headers in include/
-│   ├── Basic_Concepts/
-│   └── Search_and_Sort/
+│   ├── .clang-format     # Code style (Linux kernel style)
+│   ├── Makefile
+│   ├── basic_concepts/
+│   └── search_and_sort/
 ├── build/                # Compiled output (git-ignored)
 │   └── c/
-└── .clang-format         # Code style (Linux kernel style)
+└── README.md
 ```
 
 In `c/`, shared code follows the Linux/GNU convention: headers in `include/`, implementations in `lib/`. Programs include them by name, e.g. `#include "input.h"`.
 
+Following the [GNU naming conventions](https://www.gnu.org/prep/standards/html_node/Names.html), functions, variables, files and directories use lower-case `snake_case`; upper case is reserved for macros and enum constants.
+
 ## Building and Running (C)
 
-The C code is built with `c/Makefile`, which follows the Makefile conventions of the [GNU Coding Standards](https://www.gnu.org/prep/standards/html_node/Makefile-Conventions.html). Compiled files go into `build/c/`, mirroring the source path (e.g. `build/c/Basic_Concepts/Sum`); the source directory is never modified.
+The C code is built with `c/Makefile`, which follows the Makefile conventions of the [GNU Coding Standards](https://www.gnu.org/prep/standards/html_node/Makefile-Conventions.html). Compiled files go into `build/c/`, mirroring the source path (e.g. `build/c/basic_concepts/sum`); the source directory is never modified.
 
 Run these from the project root (or drop `-C c` when inside `c/`):
 
 ```sh
 $ make -C c                            # Build every program
-$ make -C c Basic_Concepts/Sum         # Build one program
-$ make -C c run P=Basic_Concepts/Sum   # Build one program and run it
+$ make -C c basic_concepts/sum         # Build one program
+$ make -C c run P=basic_concepts/sum   # Build one program and run it
 $ make -C c clean                      # Remove build/c/
 ```
 
@@ -41,7 +45,7 @@ Every program links all of `c/lib/*.c`, and header dependencies are tracked, so 
 
 ## Code Style
 
-Code follows the [Linux kernel coding style](https://www.kernel.org/doc/html/latest/process/coding-style.html), defined in `.clang-format`. Format all C sources with:
+Code follows the [Linux kernel coding style](https://www.kernel.org/doc/html/latest/process/coding-style.html), defined in `c/.clang-format`. Format all C sources with:
 
 ```sh
 $ make -C c format

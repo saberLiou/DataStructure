@@ -4,38 +4,38 @@
 #include "computing_method_picker.h"
 #include "input.h"
 
-unsigned long long fibonacciRecursive(int);
-unsigned long long fibonacciIterative(int);
-unsigned long long fibonacciIterativeByDynamicProgramming(int);
+unsigned long long fibonacci_recursive(int);
+unsigned long long fibonacci_iterative(int);
+unsigned long long fibonacci_iterative_by_dynamic_programming(int);
 
 int main(void)
 {
-	int method = pickComputingMethod(
+	int method = pick_computing_method(
 		"Choose the method to get Fibonacci number",
 		RECURSIVE_AND_ITERATIVE_AND_DYNAMIC_PROGRAMMING);
-	int number = inputNumber("Input the number: ", "Wrong number.\n");
+	int number = input_number("Input the number: ", "Wrong number.\n");
 
 	unsigned long long result;
 	if (method == RECURSIVE) {
-		result = fibonacciRecursive(number);
+		result = fibonacci_recursive(number);
 	} else if (method == ITERATIVE) {
-		result = fibonacciIterative(number);
+		result = fibonacci_iterative(number);
 	} else {
-		result = fibonacciIterativeByDynamicProgramming(number);
+		result = fibonacci_iterative_by_dynamic_programming(number);
 	}
 	printf("The Fibonacci number: %llu\n", result);
 
 	return 0;
 }
 
-unsigned long long fibonacciRecursive(int n)
+unsigned long long fibonacci_recursive(int n)
 {
-	return (n == 0 || n == 1)
-		       ? n
-		       : fibonacciRecursive(n - 1) + fibonacciRecursive(n - 2);
+	return (n == 0 || n == 1) ? n
+				  : fibonacci_recursive(n - 1) +
+					    fibonacci_recursive(n - 2);
 }
 
-unsigned long long fibonacciIterative(int n)
+unsigned long long fibonacci_iterative(int n)
 {
 	if (n == 0 || n == 1)
 		return n;
@@ -51,7 +51,7 @@ unsigned long long fibonacciIterative(int n)
 	return result;
 }
 
-unsigned long long fibonacciIterativeByDynamicProgramming(int n)
+unsigned long long fibonacci_iterative_by_dynamic_programming(int n)
 {
 	int i;
 	unsigned long long f[n + 1];

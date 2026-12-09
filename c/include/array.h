@@ -3,9 +3,9 @@
 
 #include <stdbool.h>
 
-void printIntegers(int array[], unsigned int array_length);
-void printCharacters(char array[], unsigned int array_length,
-		     bool without_escape);
-char *arrayToSet(char *list);
+void print_integers(int array[], unsigned int array_length);
+void print_characters(char array[], unsigned int array_length,
+		      bool without_escape);
+char *array_to_set(char *list);
 
 #endif

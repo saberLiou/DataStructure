@@ -8,7 +8,7 @@
 #define AUXILIARY 'B'
 #define DESTINATION 'C'
 
-void hanoiTower(int, char, char, char);
+void hanoi_tower(int, char, char, char);
 
 unsigned long long count = 0;
 
@@ -21,27 +21,27 @@ int main(void)
 		description, sizeof(description), "%s%c%s%c%s",
 		"Enter the floors of Hanoi Tower to generate the steps of moving disks from ",
 		SOURCE, " to ", DESTINATION, ": ");
-	int floor = inputNumber(description, "Wrong number.\n");
+	int floor = input_number(description, "Wrong number.\n");
 
 	if (floor == 0) {
 		printf("No disk to move.\n");
 	} else {
-		hanoiTower(floor, SOURCE, AUXILIARY, DESTINATION);
+		hanoi_tower(floor, SOURCE, AUXILIARY, DESTINATION);
 	}
 	printf("Totally moving steps: %llu\n", count);
 
 	return 0;
 }
 
-void hanoiTower(int n, char source, char auxiliary, char destination)
+void hanoi_tower(int n, char source, char auxiliary, char destination)
 {
 	if (n == 1) {
 		printf("Move disk 1 from %c to %c.\n", source, destination);
 		count++;
 	} else {
-		hanoiTower(n - 1, source, destination, auxiliary);
+		hanoi_tower(n - 1, source, destination, auxiliary);
 		printf("Move disk %d from %c to %c.\n", n, source, destination);
 		count++;
-		hanoiTower(n - 1, auxiliary, source, destination);
+		hanoi_tower(n - 1, auxiliary, source, destination);
 	}
 }

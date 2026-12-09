@@ -8,6 +8,6 @@
 #define ITERATIVE 2
 #define DYNAMIC_PROGRAMMING 3
 
-int pickComputingMethod(char *description, int how_many_methods);
+int pick_computing_method(char *description, int how_many_methods);
 
 #endif

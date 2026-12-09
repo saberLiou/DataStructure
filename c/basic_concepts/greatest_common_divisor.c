@@ -7,7 +7,7 @@ int gcd(int, int);
 
 int main(void)
 {
-	int *numbers = inputTwoNumbers(
+	int *numbers = input_two_numbers(
 		"Enter two numbers seperated by a space to get their greatest common divisor: ",
 		"Wrong number.\n");
 	int a = numbers[0], b = numbers[1];

@@ -4,9 +4,8 @@
 
 #include "computing_method_picker.h"
 #include "input.h"
-#include "input.h"
 
-int pickComputingMethod(char *description, int how_many_methods)
+int pick_computing_method(char *description, int how_many_methods)
 {
 	int method = -1;
 	char *full_description = strdup(description);
@@ -15,7 +14,7 @@ int pickComputingMethod(char *description, int how_many_methods)
 	switch (how_many_methods) {
 	case RECURSIVE_AND_ITERATIVE:
 		strcat(full_description, "(1. Recursive, 2. Iterative): ");
-		method = inputNumber(full_description, error);
+		method = input_number(full_description, error);
 		if (method == RECURSIVE || method == ITERATIVE) {
 			return method;
 		}
@@ -23,7 +22,7 @@ int pickComputingMethod(char *description, int how_many_methods)
 	case RECURSIVE_AND_ITERATIVE_AND_DYNAMIC_PROGRAMMING:
 		strcat(full_description,
 		       "(1. Recursive, 2. Iterative, 3. Iterative by Dynamic Programming): ");
-		method = inputNumber(full_description, error);
+		method = input_number(full_description, error);
 		if (method == RECURSIVE || method == ITERATIVE ||
 		    method == DYNAMIC_PROGRAMMING) {
 			return method;

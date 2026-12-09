@@ -14,11 +14,11 @@ unsigned long long count = 0;
 
 int main(void)
 {
-	char *list = inputLetters("Enter a list of letters: ");
-	char *set = arrayToSet(list);
+	char *list = input_letters("Enter a list of letters: ");
+	char *set = array_to_set(list);
 
 	printf("Set of letters you entered:\n");
-	printCharacters(set, strlen(set), true);
+	print_characters(set, strlen(set), true);
 
 	printf("All permutations of these letters:\n");
 	permutation(set, 0, strlen(set) - 1);
@@ -33,7 +33,7 @@ void permutation(char list[], int i, int n)
 	int j;
 	if (i == n) {
 		count++;
-		// printCharacters(list, n + 1, true);
+		// print_characters(list, n + 1, true);
 		for (j = 0; j <= n; j++) {
 			printf("%c ", list[j]);
 		}

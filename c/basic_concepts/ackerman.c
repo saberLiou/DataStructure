@@ -7,7 +7,7 @@ int ackerman(int, int);
 
 int main(void)
 {
-	int *numbers = inputTwoNumbers(
+	int *numbers = input_two_numbers(
 		"Enter two numbers seperated by a space to get the Ackerman's function result: ",
 		"Wrong number.\n");
 	int m = numbers[0], n = numbers[1];

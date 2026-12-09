@@ -3,8 +3,8 @@
 
 #define MAX_INPUT 65535
 
-int inputNumber(char *description, char error[]);
-int *inputTwoNumbers(char *description, char error[]);
-char *inputLetters(char *description);
+int input_number(char *description, char error[]);
+int *input_two_numbers(char *description, char error[]);
+char *input_letters(char *description);
 
 #endif

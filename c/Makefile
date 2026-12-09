@@ -3,8 +3,8 @@
 #
 # Usage (from the project root):
 #   make -C c                          Build every program into build/c/.
-#   make -C c Basic_Concepts/Sum       Build one program.
-#   make -C c run P=Basic_Concepts/Sum Build one program and run it.
+#   make -C c basic_concepts/sum       Build one program.
+#   make -C c run P=basic_concepts/sum Build one program and run it.
 #   make -C c clean                    Remove the build output.
 #   make -C c format                   Format sources with clang-format.
 #
@@ -75,7 +75,7 @@ FORMAT_SRCS := $(LIB_SRCS) $(PROG_SRCS) $(wildcard $(srcdir)/include/*.h)
 
 all: $(PROG_BINS)
 
-# Short names, e.g. "make Basic_Concepts/Sum".
+# Short names, e.g. "make basic_concepts/sum".
 $(PROGRAMS): %: $(builddir)/%
 
 $(PROG_BINS): $(builddir)/%: $(builddir)/%.o $(LIB_OBJS)
@@ -114,7 +114,7 @@ distclean: clean
 
 run:
 	@if [ -z "$(P)" ]; then \
-		echo "Usage: make run P=<program>, e.g. P=Basic_Concepts/Sum"; \
+		echo "Usage: make run P=<program>, e.g. P=basic_concepts/sum"; \
 		echo "Programs: $(PROGRAMS)"; \
 		exit 1; \
 	fi

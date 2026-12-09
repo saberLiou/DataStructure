@@ -7,11 +7,11 @@
 
 #define RANDOM_RANGE 1000
 
-void selectionSort(int[], int);
+void selection_sort(int[], int);
 
 int main(void)
 {
-	int amount = inputNumber(
+	int amount = input_number(
 		"Enter the amount of numbers to generate a random number list: ",
 		"Improper amount.\n");
 	int list[amount], i;
@@ -23,15 +23,15 @@ int main(void)
 	}
 	printf("\n");
 
-	selectionSort(list, amount);
+	selection_sort(list, amount);
 
 	printf("List after sorted:\n");
-	printIntegers(list, amount);
+	print_integers(list, amount);
 
 	return 0;
 }
 
-void selectionSort(int list[], int n)
+void selection_sort(int list[], int n)
 {
 	int i, j, min, temp;
 	int pass = 0;
@@ -46,6 +46,6 @@ void selectionSort(int list[], int n)
 			SWAP(list[i], list[min], temp);
 
 		printf("Pass%d: ", ++pass);
-		printIntegers(list, n);
+		print_integers(list, n);
 	}
 }

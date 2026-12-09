@@ -4,7 +4,7 @@
 #include "input.h"
 #include "validation.h"
 
-int inputNumber(char *description, char error[])
+int input_number(char *description, char error[])
 {
 	char number_input[MAX_INPUT];
 
@@ -12,7 +12,7 @@ int inputNumber(char *description, char error[])
 	scanf("%s", number_input);
 	fseek(stdin, 0, SEEK_END); // flush buffer for the next scanf to use.
 
-	if (!isPositiveIntegerWithZero(number_input)) {
+	if (!is_positive_integer_with_zero(number_input)) {
 		printf("%s", error);
 		exit(1);
 	}
@@ -20,7 +20,7 @@ int inputNumber(char *description, char error[])
 	return atoi(number_input);
 }
 
-int *inputTwoNumbers(char *description, char error[])
+int *input_two_numbers(char *description, char error[])
 {
 	int *numbers = malloc(2 * sizeof(int));
 	char first_number_input[MAX_INPUT], second_number_input[MAX_INPUT];
@@ -29,8 +29,8 @@ int *inputTwoNumbers(char *description, char error[])
 	scanf("%s %s", first_number_input, second_number_input);
 	fseek(stdin, 0, SEEK_END); // flush buffer for the next scanf to use.
 
-	if (!isPositiveIntegerWithZero(first_number_input) ||
-	    !isPositiveIntegerWithZero(second_number_input)) {
+	if (!is_positive_integer_with_zero(first_number_input) ||
+	    !is_positive_integer_with_zero(second_number_input)) {
 		printf("%s", error);
 		exit(1);
 	}
@@ -40,7 +40,7 @@ int *inputTwoNumbers(char *description, char error[])
 	return numbers;
 }
 
-char *inputLetters(char *description)
+char *input_letters(char *description)
 {
 	char *list = malloc(MAX_INPUT * sizeof(char));
 
