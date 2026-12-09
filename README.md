@@ -45,13 +45,22 @@ Every program links all of `c/lib/*.c`, and header dependencies are tracked, so 
 
 ## Code Style
 
-Code follows the [Linux kernel coding style](https://www.kernel.org/doc/html/latest/process/coding-style.html), defined in `c/.clang-format`. Format all C sources with:
+Code follows the [Linux kernel coding style](https://www.kernel.org/doc/html/latest/process/coding-style.html), defined in `c/.clang-format`:
 
 ```sh
-$ make -C c format
+$ make -C c format         # Format all C sources in place
+$ make -C c format-check   # Only check, without changing files (as CI does)
 ```
 
 On macOS this uses the `clang-format` bundled with the Xcode Command Line Tools if none is on your `PATH`.
+
+## Continuous Integration
+
+GitHub Actions runs one workflow per language. [`.github/workflows/c.yml`](.github/workflows/c.yml) runs on pushes and pull requests that touch `c/`:
+
+| Job | Command |
+| --- | --- |
+| Format | `make -C c format-check` |
 
 ## License
 

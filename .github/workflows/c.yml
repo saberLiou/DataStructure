@@ -1,0 +1,49 @@
+# CI for the C implementations in c/.
+#
+# One workflow per language; each check is a job, so they run in parallel
+# and show up separately on pull requests. To add tests later, add a job
+# such as:
+#
+#   test:
+#     name: Test
+#     runs-on: ubuntu-latest
+#     steps:
+#       - uses: actions/checkout@v5
+#       - run: make -C c check
+name: C
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "c/**"
+      - ".github/workflows/c.yml"
+  pull_request:
+    paths:
+      - "c/**"
+      - ".github/workflows/c.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Pinned so formatting does not change when the runner image updates.
+  CLANG_FORMAT_VERSION: "20.1.8"
+
+jobs:
+  format:
+    name: Format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install clang-format
+        run: pipx install "clang-format==${CLANG_FORMAT_VERSION}"
+
+      - name: Check formatting
+        run: make -C c format-check

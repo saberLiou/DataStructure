@@ -7,6 +7,7 @@
 #   make -C c run P=basic_concepts/sum Build one program and run it.
 #   make -C c clean                    Remove the build output.
 #   make -C c format                   Format sources with clang-format.
+#   make -C c format-check             Fail if any source is not formatted.
 #
 # Override any variable on the command line, e.g.
 #   make -C c CC=clang CFLAGS='-O0 -g'
@@ -71,7 +72,7 @@ FORMAT_SRCS := $(LIB_SRCS) $(PROG_SRCS) $(wildcard $(srcdir)/include/*.h)
 # ---------------------------------------------------------------------------
 
 .PHONY: all install installdirs uninstall clean distclean mostlyclean \
-	run format $(PROGRAMS)
+	run format format-check $(PROGRAMS)
 
 all: $(PROG_BINS)
 
@@ -123,5 +124,8 @@ run:
 
 format:
 	$(CLANG_FORMAT) -i $(FORMAT_SRCS)
+
+format-check:
+	$(CLANG_FORMAT) --dry-run --Werror $(FORMAT_SRCS)
 
 -include $(LIB_OBJS:.o=.d) $(PROG_BINS:=.d)
