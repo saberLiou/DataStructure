@@ -2,6 +2,7 @@
 #include <stdlib.h>
 
 #include "computing_method_picker.h"
+#include "input.h"
 
 #define MAX_NUMBER 20
 

@@ -18,8 +18,9 @@ GCC_EXEC_ROOT="$(cd "$(dirname "${_GCC_EXEC_SCRIPT}")" && pwd)"
 unset _GCC_EXEC_SCRIPT
 
 # Set compiling and executing by gcc in one alias function.
-# Usage: gcc_exec <path-to-c-file-without-extension>
-#   The executable is placed at <project-root>/exec/<path relative to project root>.
+# Usage: gcc_exec <path-to-c-file>
+#   Compiles with -I <project-root>/c/include and links c/lib/*.c, then runs the program.
+#   The executable is placed at <project-root>/build/c/<path relative to c/>.
 function gcc_exec() {
 	if [ -z "${1}" ]; then	# Check whether the first parameter exist or not.
 		echo "${RED}Please input the filename of ${BOLD}.c${RESET}"
@@ -35,18 +36,20 @@ function gcc_exec() {
 	fi
 	local src="${src_dir}/$(basename "${name}")"	# Absolute path without .c.
 
-	# Mirror the source path under exec/ if it is inside the project,
-	# otherwise put the executable directly under exec/.
+	local c_root="${GCC_EXEC_ROOT}/c"
+
+	# Mirror the source path under build/c/ if it is inside c/,
+	# otherwise put the executable directly under build/c/.
 	local rel
 	case "${src}" in
-		"${GCC_EXEC_ROOT}"/*) rel="${src#${GCC_EXEC_ROOT}/}" ;;
+		"${c_root}"/*) rel="${src#${c_root}/}" ;;
 		*) rel="$(basename "${src}")" ;;
 	esac
-	local out="${GCC_EXEC_ROOT}/exec/${rel}"
+	local out="${GCC_EXEC_ROOT}/build/c/${rel}"
 
-	mkdir -p "$(dirname "${out}")"	# Create exec/ and its sub-directories if not exist.
+	mkdir -p "$(dirname "${out}")"	# Create build/c/ and its sub-directories if not exist.
 
-	if gcc -o "${out}" "${src}.c"; then
+	if gcc -I "${c_root}/include" -o "${out}" "${src}.c" "${c_root}"/lib/*.c; then
 		"${out}"
 	fi
 }

@@ -1,11 +1,10 @@
-#include "../input.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-#define RECURSIVE_AND_ITERATIVE 2
-#define RECURSIVE_AND_ITERATIVE_AND_DYNAMIC_PROGRAMMING 3
-
-#define RECURSIVE 1
-#define ITERATIVE 2
-#define DYNAMIC_PROGRAMMING 3
+#include "computing_method_picker.h"
+#include "input.h"
+#include "input.h"
 
 int pickComputingMethod(char *description, int how_many_methods) {
 	int method = -1;

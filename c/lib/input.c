@@ -1,6 +1,8 @@
-#include "validation.h"
+#include <stdio.h>
+#include <stdlib.h>
 
-#define MAX_INPUT 65535
+#include "input.h"
+#include "validation.h"
 
 int inputNumber(char *description, char error[]) {
 	char number_input[MAX_INPUT];

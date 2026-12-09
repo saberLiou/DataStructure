@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "../input.h"
+#include "input.h"
 
 int gcd(int, int);
 

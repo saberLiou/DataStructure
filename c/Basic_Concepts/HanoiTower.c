@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-// #include "../string.h"
-#include "../input.h"
+// #include "str_utils.h"
+#include "input.h"
 
 #define SOURCE 'A'
 #define AUXILIARY 'B'

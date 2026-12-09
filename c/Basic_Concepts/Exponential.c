@@ -1,7 +1,8 @@
 #include <stdio.h>
+#include <stdbool.h>
 #include <stdlib.h>
 
-#include "../input.h"
+#include "input.h"
 
 #define USE_LINEAR false
 

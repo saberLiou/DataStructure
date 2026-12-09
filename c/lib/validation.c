@@ -2,6 +2,8 @@
 #include <stdbool.h>
 #include <string.h>
 
+#include "validation.h"
+
 bool isPositiveIntegerWithZero(char input[]) {
 	int i;
 

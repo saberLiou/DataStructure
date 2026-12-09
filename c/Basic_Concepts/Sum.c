@@ -2,6 +2,7 @@
 #include <stdlib.h>
 
 #include "computing_method_picker.h"
+#include "input.h"
 
 unsigned long long sumRecursive(int);
 unsigned long long sumIterative(int);

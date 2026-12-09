@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "../input.h"
-#include "../array.h"
-#include "../swap.h"
+#include "input.h"
+#include "array.h"
+#include "swap.h"
 
 #define RANDOM_RANGE 1000
 

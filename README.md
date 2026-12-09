@@ -1,6 +1,22 @@
 # Data Structure
 
-Implement several concepts of data structure in **C**.
+Implement several concepts of data structure, organized by language.
+
+## Project Structure
+
+```
+DataStructure/
+├── c/                    # C implementations
+│   ├── include/          # Shared headers (.h): declarations, macros, include guards
+│   ├── lib/              # Shared implementations (.c) of the headers in include/
+│   ├── Basic_Concepts/
+│   └── Search_and_Sort/
+├── build/                # Compiled output (git-ignored)
+│   └── c/
+└── gcc_exec.sh
+```
+
+In `c/`, shared code follows the Linux/GNU convention: headers in `include/`, implementations in `lib/`. Programs include them by name, e.g. `#include "input.h"`.
 
 ## gcc_exec.sh
 
@@ -30,11 +46,11 @@ The path can be relative to your current directory, and the `.c` extension is op
 
 ```sh
 # From the project root
-$ gcc_exec codes/Basic_Concepts/Sum
+$ gcc_exec c/Basic_Concepts/Sum
 
 # From a sub-directory
-$ cd codes/Basic_Concepts
+$ cd c/Basic_Concepts
 $ gcc_exec Sum.c
 ```
 
-The executable is always placed under `exec/` in the project root, mirroring the source path (e.g. `exec/codes/Basic_Concepts/Sum`), and then run immediately.
+It compiles with `-I c/include`, links all of `c/lib/*.c`, places the executable under `build/c/` in the project root mirroring the source path (e.g. `build/c/Basic_Concepts/Sum`), and then runs it immediately.

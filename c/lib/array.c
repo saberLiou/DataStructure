@@ -1,3 +1,10 @@
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "array.h"
+
 void printIntegers(int array[], unsigned int array_length) {
 	int i;
 	for (i = 0; i < array_length; i++) {
