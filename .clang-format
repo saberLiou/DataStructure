@@ -1,0 +1,41 @@
+# Linux kernel coding style, based on the kernel's own .clang-format
+# (https://www.kernel.org/doc/html/latest/process/coding-style.html).
+---
+BasedOnStyle: LLVM
+Language: Cpp
+
+# Indentation: tabs, 8 columns wide.
+UseTab: Always
+IndentWidth: 8
+TabWidth: 8
+ContinuationIndentWidth: 8
+ColumnLimit: 80
+IndentCaseLabels: false
+
+# Braces: functions on their own line, everything else on the same line;
+# "} else {" stays on one line.
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterFunction: true
+  AfterControlStatement: Never
+  AfterStruct: false
+  AfterUnion: false
+  AfterEnum: false
+  BeforeElse: false
+  BeforeWhile: false
+
+# No single-line functions, ifs or loops.
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+
+# Never split user-visible strings, so messages stay greppable.
+BreakStringLiterals: false
+
+# Misc.
+PointerAlignment: Right
+SpaceAfterCStyleCast: false
+AlignAfterOpenBracket: Align
+AlignTrailingComments: true
+SortIncludes: Never

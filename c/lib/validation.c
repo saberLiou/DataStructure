@@ -4,7 +4,8 @@
 
 #include "validation.h"
 
-bool isPositiveIntegerWithZero(char input[]) {
+bool isPositiveIntegerWithZero(char input[])
+{
 	int i;
 
 	for (i = 0; i < strlen(input); i++) {
@@ -12,6 +13,6 @@ bool isPositiveIntegerWithZero(char input[]) {
 			return false;
 		}
 	}
-	
+
 	return true;
 }

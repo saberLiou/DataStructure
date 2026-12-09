@@ -13,44 +13,38 @@ DataStructure/
 │   └── Search_and_Sort/
 ├── build/                # Compiled output (git-ignored)
 │   └── c/
-└── gcc_exec.sh
+└── .clang-format         # Code style (Linux kernel style)
 ```
 
 In `c/`, shared code follows the Linux/GNU convention: headers in `include/`, implementations in `lib/`. Programs include them by name, e.g. `#include "input.h"`.
 
-## gcc_exec.sh
+## Building and Running (C)
 
-A helper to compile and run a C program in one command. Works in **bash** and **zsh**.
+The C code is built with `c/Makefile`, which follows the Makefile conventions of the [GNU Coding Standards](https://www.gnu.org/prep/standards/html_node/Makefile-Conventions.html). Compiled files go into `build/c/`, mirroring the source path (e.g. `build/c/Basic_Concepts/Sum`); the source directory is never modified.
 
-### Setup
-
-Load the `gcc_exec` function into your current shell (it must be `source`d, not executed):
+Run these from the project root (or drop `-C c` when inside `c/`):
 
 ```sh
-$ source gcc_exec.sh
+$ make -C c                            # Build every program
+$ make -C c Basic_Concepts/Sum         # Build one program
+$ make -C c run P=Basic_Concepts/Sum   # Build one program and run it
+$ make -C c clean                      # Remove build/c/
 ```
 
-To load it automatically in every new terminal, add it to your shell config (e.g. `~/.zshrc`):
+Standard GNU targets (`all`, `install`, `uninstall`, `clean`, `distclean`) and variables (`CC`, `CFLAGS`, `CPPFLAGS`, `LDFLAGS`, `prefix`, `bindir`, `DESTDIR`) are supported, e.g.:
 
 ```sh
-source /path/to/DataStructure/gcc_exec.sh
+$ make -C c CC=clang CFLAGS='-O0 -g'
 ```
 
-### Usage
+Every program links all of `c/lib/*.c`, and header dependencies are tracked, so editing a `.h` rebuilds only what includes it.
+
+## Code Style
+
+Code follows the [Linux kernel coding style](https://www.kernel.org/doc/html/latest/process/coding-style.html), defined in `.clang-format`. Format all C sources with:
 
 ```sh
-$ gcc_exec <path-to-c-file>
+$ make -C c format
 ```
 
-The path can be relative to your current directory, and the `.c` extension is optional. You can run it from the project root or any sub-directory:
-
-```sh
-# From the project root
-$ gcc_exec c/Basic_Concepts/Sum
-
-# From a sub-directory
-$ cd c/Basic_Concepts
-$ gcc_exec Sum.c
-```
-
-It compiles with `-I c/include`, links all of `c/lib/*.c`, places the executable under `build/c/` in the project root mirroring the source path (e.g. `build/c/Basic_Concepts/Sum`), and then runs it immediately.
+On macOS this uses the `clang-format` bundled with the Xcode Command Line Tools if none is on your `PATH`.

@@ -5,7 +5,8 @@
 
 #include "array.h"
 
-void printIntegers(int array[], unsigned int array_length) {
+void printIntegers(int array[], unsigned int array_length)
+{
 	int i;
 	for (i = 0; i < array_length; i++) {
 		printf("%d ", array[i]);
@@ -13,7 +14,9 @@ void printIntegers(int array[], unsigned int array_length) {
 	printf("\n");
 }
 
-void printCharacters(char array[], unsigned int array_length, bool without_escape) {
+void printCharacters(char array[], unsigned int array_length,
+		     bool without_escape)
+{
 	int i;
 	for (i = 0; i < array_length; i++) {
 		if (without_escape && array[i] == '\0') {
@@ -25,7 +28,8 @@ void printCharacters(char array[], unsigned int array_length, bool without_escap
 	printf("\n");
 }
 
-char *arrayToSet(char *list) {
+char *arrayToSet(char *list)
+{
 	unsigned long int list_length = strlen(list);
 	char *temp_set = malloc(list_length * sizeof(char));
 
@@ -43,8 +47,7 @@ char *arrayToSet(char *list) {
 		if (!in_set) {
 			set_length++;
 			temp_set[j] = list[i];
-		}
-		else {
+		} else {
 			in_set = false;
 		}
 	}
