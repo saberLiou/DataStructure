@@ -52,3 +52,7 @@ $ make -C c format
 ```
 
 On macOS this uses the `clang-format` bundled with the Xcode Command Line Tools if none is on your `PATH`.
+
+## License
+
+[MIT](LICENSE) © saberLiou
