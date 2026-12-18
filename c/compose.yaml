@@ -1,0 +1,33 @@
+# Docker Compose service for the C environment, included by the root
+# compose.yaml. Paths are relative to the project root (project_directory),
+# and ${VAR} defaults come from c/defaults.env, overridable in the root .env.
+
+services:
+  c:
+    build:
+      context: ./c
+      # Create the image's "dev" user with your UID/GID, so files the
+      # container writes to c/ (e.g. with "make format") are owned by you on
+      # Linux. Set UID/GID in the root .env if yours are not 1000 (see
+      # README), then rebuild: docker compose build c
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    image: datastructure-c
+    # Its own profile: started when named ("docker compose up -d c") or
+    # listed in COMPOSE_PROFILES (see .env.example).
+    profiles: [c]
+    volumes:
+      # Only the language's own directory is shared with the host.
+      - ./c:/work/c
+    # Build output lives in memory only, separate from the host's build/:
+    # binaries built for the container (Linux) and the host (e.g. macOS) are
+    # never mixed up, and nothing is left behind once the container stops.
+    # "exec" is required because Docker mounts tmpfs as noexec by default;
+    # mode 1777 lets any UID write to it.
+    tmpfs:
+      - /work/build:exec,mode=1777
+    working_dir: /work/c
+    hostname: c
+    init: true
+    command: sleep infinity

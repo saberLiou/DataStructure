@@ -1,13 +1,13 @@
 # Toolchain for the C implementations: gcc, make and clang-format.
-# Used by the "c" service in compose.yaml; the source is mounted, not copied.
+# Used by the "c" service in c/compose.yaml; the source is mounted, not copied.
 
 # Stage 1: fetch the clang-format binary from its PyPI wheel. pip picks the
 # wheel for the target architecture (amd64/arm64); only the binary is kept,
 # so the final image needs no Python. The version comes from
-# tool-versions.env, shared with CI.
+# defaults.env, shared with CI.
 FROM python:3.13-slim-trixie AS clang-format
-COPY tool-versions.env /tmp/tool-versions.env
-RUN . /tmp/tool-versions.env \
+COPY defaults.env /tmp/defaults.env
+RUN . /tmp/defaults.env \
 	&& pip install --no-cache-dir --target /opt/clang-format \
 		"clang-format==${CLANG_FORMAT_VERSION}"
 

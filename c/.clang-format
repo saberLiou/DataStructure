@@ -1,4 +1,4 @@
-# Linux kernel coding style, based on the kernel's own .clang-format
+# Approximates the Linux kernel coding style
 # (https://www.kernel.org/doc/html/latest/process/coding-style.html).
 ---
 BasedOnStyle: LLVM
