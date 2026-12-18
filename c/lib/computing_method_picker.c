@@ -8,20 +8,23 @@
 int pick_computing_method(char *description, int how_many_methods)
 {
 	int method = -1;
-	char *full_description = strdup(description);
+	char full_description[MAX_INPUT];
 	char error[MAX_INPUT] = "Wrong method.\n";
 
 	switch (how_many_methods) {
 	case RECURSIVE_AND_ITERATIVE:
-		strcat(full_description, "(1. Recursive, 2. Iterative): ");
+		snprintf(full_description, sizeof(full_description), "%s%s",
+			 description, "(1. Recursive, 2. Iterative): ");
 		method = input_number(full_description, error);
 		if (method == RECURSIVE || method == ITERATIVE) {
 			return method;
 		}
 		break;
 	case RECURSIVE_AND_ITERATIVE_AND_DYNAMIC_PROGRAMMING:
-		strcat(full_description,
-		       "(1. Recursive, 2. Iterative, 3. Iterative by Dynamic Programming): ");
+		snprintf(
+			full_description, sizeof(full_description), "%s%s",
+			description,
+			"(1. Recursive, 2. Iterative, 3. Iterative by Dynamic Programming): ");
 		method = input_number(full_description, error);
 		if (method == RECURSIVE || method == ITERATIVE ||
 		    method == DYNAMIC_PROGRAMMING) {
