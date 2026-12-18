@@ -1,0 +1,45 @@
+# One service per language, each with its own toolchain image.
+# Every service is in a profile of its own, so a plain "docker compose up"
+# starts nothing; name the languages you need instead:
+#
+#   docker compose up -d c                          Start the C environment.
+#   docker compose exec c make run P=basic_concepts/sum
+#   docker compose exec c bash                      Open a shell in it.
+#   docker compose --profile '*' down               Stop everything.
+#
+# (A plain "docker compose down" skips services whose profile is not active.)
+#
+# Or run a one-off command without keeping a container up:
+#
+#   docker compose run --rm c make run P=basic_concepts/sum
+#
+# To add a language, add a service like "c" below with its own Dockerfile
+# (e.g. csharp/Dockerfile) and profile, then: docker compose up -d c csharp
+
+services:
+  c:
+    build:
+      context: ./c
+      # Create the image's "dev" user with your UID/GID, so files the
+      # container writes to c/ (e.g. with "make format") are owned by you on
+      # Linux. Set UID/GID in .env if yours are not 1000 (see README), then
+      # rebuild: docker compose build c
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    image: datastructure-c
+    profiles: [c]
+    volumes:
+      # Only the language's own directory is shared with the host.
+      - ./c:/work/c
+    # Build output lives in memory only, separate from the host's build/:
+    # binaries built for the container (Linux) and the host (e.g. macOS) are
+    # never mixed up, and nothing is left behind once the container stops.
+    # "exec" is required because Docker mounts tmpfs as noexec by default;
+    # mode 1777 lets any UID write to it.
+    tmpfs:
+      - /work/build:exec,mode=1777
+    working_dir: /work/c
+    hostname: c
+    init: true
+    command: sleep infinity

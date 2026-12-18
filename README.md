@@ -10,11 +10,14 @@ DataStructure/
 │   ├── include/          # Shared headers (.h): declarations, macros, include guards
 │   ├── lib/              # Shared implementations (.c) of the headers in include/
 │   ├── .clang-format     # Code style (Linux kernel style)
+│   ├── Dockerfile        # Toolchain image: gcc, make, clang-format
+│   ├── tool-versions.env # Pinned tool versions
 │   ├── Makefile
 │   ├── basic_concepts/
 │   └── search_and_sort/
 ├── build/                # Compiled output (git-ignored)
 │   └── c/
+├── compose.yaml          # One Docker service per language
 └── README.md
 ```
 
@@ -42,6 +45,37 @@ $ make -C c CC=clang CFLAGS='-O0 -g'
 ```
 
 Every program links all of `c/lib/*.c`, and header dependencies are tracked, so editing a `.h` rebuilds only what includes it.
+
+## Running in Docker
+
+To build and run without installing a toolchain, on macOS, Windows or Linux, use Docker. Each language is a separate service in `compose.yaml` with its own image (`c/Dockerfile` for C).
+
+- **Source code** (`c/`) is mounted into the container, so edits on the host are seen immediately: just run `make` again, no image rebuild needed. Rebuild the image (`docker compose build c`) only after changing `c/Dockerfile` or `c/tool-versions.env`.
+- **Build output** stays in the container's memory (tmpfs), not in the host's `build/`. Binaries built in the container (Linux) and on the host (e.g. macOS) are kept apart, so switching between them never needs `make clean`, and nothing is left on your machine once the container stops. Builds are incremental while a container is running (`up -d` + `exec`); each `run --rm` starts from a clean build.
+
+Services only start when named, so you choose which languages to bring up:
+
+```sh
+$ docker compose up -d c                               # Start the C environment
+$ docker compose exec c make run P=basic_concepts/sum  # Run a command in it
+$ docker compose exec c bash                           # Or open a shell
+$ docker compose --profile '*' down                    # Stop all languages
+```
+
+For a one-off command without keeping a container running:
+
+```sh
+$ docker compose run --rm c make run P=basic_concepts/sum
+```
+
+The container runs as a user named `dev` with UID/GID 1000 by default, so files it writes to `c/` (e.g. with `make format`) are not owned by root. On Linux, if your IDs differ, create a `.env` file (git-ignored) and rebuild the image:
+
+```sh
+$ printf 'UID=%s\nGID=%s\n' "$(id -u)" "$(id -g)" > .env
+$ docker compose build c
+```
+
+`.gitattributes` keeps every text file on LF line endings, so a Windows checkout still works inside the Linux container.
 
 ## Code Style
 

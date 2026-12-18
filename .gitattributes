@@ -1,0 +1,3 @@
+# Always check out text files with LF line endings, also on Windows:
+# Makefile recipes and clang-format checks break on CRLF.
+* text=auto eol=lf
