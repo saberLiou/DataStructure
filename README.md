@@ -11,7 +11,7 @@ DataStructure/
 │   ├── lib/              # Shared implementations (.c) of the headers in include/
 │   ├── .clang-format     # Code style (Linux kernel style)
 │   ├── Dockerfile        # Toolchain image: gcc, make, clang-format
-│   ├── tool-versions.env # Pinned tool versions
+│   ├── tool-versions.env # Pinned tool versions, shared by Dockerfile and CI
 │   ├── Makefile
 │   ├── basic_concepts/
 │   └── search_and_sort/
@@ -90,11 +90,14 @@ On macOS this uses the `clang-format` bundled with the Xcode Command Line Tools 
 
 ## Continuous Integration
 
-GitHub Actions runs one workflow per language. [`.github/workflows/c.yml`](.github/workflows/c.yml) runs on pushes and pull requests that touch `c/`:
+GitHub Actions runs one workflow per language. [`.github/workflows/c.yml`](.github/workflows/c.yml) runs on pushes and pull requests that touch `c/` or `compose.yaml`:
 
-| Job | Command |
+| Job | What it does |
 | --- | --- |
-| Format | `make -C c format-check` |
+| Format | `make -C c format-check`, directly on the runner for fast feedback |
+| Build | Builds `c/Dockerfile` (with layer caching) and runs `make` in it, the same as `docker compose run c make` locally |
+
+Tool versions (e.g. clang-format) are pinned once in `c/tool-versions.env` and read by both `c/Dockerfile` and the workflow, so local and CI results match. To upgrade a tool, change it there.
 
 ## License
 
