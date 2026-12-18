@@ -33,7 +33,6 @@ void permutation(char list[], int i, int n)
 	int j;
 	if (i == n) {
 		count++;
-		// print_characters(list, n + 1, true);
 		for (j = 0; j <= n; j++) {
 			printf("%c ", list[j]);
 		}

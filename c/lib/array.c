@@ -20,7 +20,6 @@ void print_characters(char array[], unsigned int array_length,
 	int i;
 	for (i = 0; i < array_length; i++) {
 		if (without_escape && array[i] == '\0') {
-			// printf("%c ", '@');
 			break;
 		}
 		printf("%c ", array[i]);

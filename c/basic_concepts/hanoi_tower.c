@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-// #include "str_utils.h"
 #include "input.h"
 
 #define SOURCE 'A'
@@ -15,8 +14,6 @@ unsigned long long count = 0;
 int main(void)
 {
 	char description[MAX_INPUT];
-	// strcat(strcat(strcat(strcat(description, CHAR_TO_STRING(SOURCE)), "
-	// to "), CHAR_TO_STRING(DESTINATION)), ": ");
 	snprintf(
 		description, sizeof(description), "%s%c%s%c%s",
 		"Enter the floors of Hanoi Tower to generate the steps of moving disks from ",
