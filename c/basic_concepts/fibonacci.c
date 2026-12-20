@@ -53,6 +53,9 @@ unsigned long long fibonacci_iterative(int n)
 
 unsigned long long fibonacci_iterative_by_dynamic_programming(int n)
 {
+	if (n == 0 || n == 1)
+		return n;
+
 	int i;
 	unsigned long long f[n + 1];
 	f[0] = 0;

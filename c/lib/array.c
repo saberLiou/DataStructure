@@ -30,30 +30,16 @@ void print_characters(char array[], unsigned int array_length,
 char *array_to_set(char *list)
 {
 	size_t list_length = strlen(list);
-	char *temp_set = malloc(list_length * sizeof(char));
+	/* Zeroed, with room for the terminator: unused slots read as '\0'. */
+	char *set = calloc(list_length + 1, sizeof(char));
+	size_t i, j;
 
-	bool in_set = false;
-	size_t i, j, set_length = 0;
 	for (i = 0; i < list_length; i++) {
-		j = 0;
-		while (j < list_length && temp_set[j] != '\0') {
-			if (list[i] == temp_set[j]) {
-				in_set = true;
-			}
-			j++;
-		}
-
-		if (!in_set) {
-			set_length++;
-			temp_set[j] = list[i];
-		} else {
-			in_set = false;
-		}
+		for (j = 0; set[j] != '\0' && set[j] != list[i]; j++)
+			;
+		if (set[j] == '\0')
+			set[j] = list[i];
 	}
 
-	char *set = malloc(set_length * sizeof(char));
-	for (i = 0; i < set_length; i++) {
-		set[i] = temp_set[i];
-	}
 	return set;
 }
