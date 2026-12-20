@@ -11,6 +11,7 @@ int main(void)
 		"Enter two numbers seperated by a space to get their combinations amount: ",
 		"Wrong number.\n");
 	int n = numbers[0], m = numbers[1];
+	free(numbers);
 
 	printf("The combinations amount of (%d, %d) is: %d\n", n, m,
 	       (n < m) ? 0 : binomial_coefficient(n, m));

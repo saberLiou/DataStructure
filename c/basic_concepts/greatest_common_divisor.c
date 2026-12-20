@@ -11,6 +11,7 @@ int main(void)
 		"Enter two numbers seperated by a space to get their greatest common divisor: ",
 		"Wrong number.\n");
 	int a = numbers[0], b = numbers[1];
+	free(numbers);
 
 	printf("The greatest common divisor of (%d, %d) is: %d\n", a, b,
 	       gcd(a, b));

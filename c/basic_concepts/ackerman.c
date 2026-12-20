@@ -11,6 +11,7 @@ int main(void)
 		"Enter two numbers seperated by a space to get the Ackerman's function result: ",
 		"Wrong number.\n");
 	int m = numbers[0], n = numbers[1];
+	free(numbers);
 
 	printf("The Ackerman's function result of (%d, %d) is: %d\n", m, n,
 	       ackerman(m, n));

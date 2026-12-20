@@ -16,6 +16,7 @@ int main(void)
 {
 	char *list = input_letters("Enter a list of letters: ");
 	char *set = array_to_set(list);
+	free(list);
 
 	printf("Set of letters you entered:\n");
 	print_characters(set, strlen(set), true);
@@ -24,6 +25,7 @@ int main(void)
 	permutation(set, 0, strlen(set) - 1);
 
 	printf("Total amount of permutations: %llu\n", count);
+	free(set);
 
 	return 0;
 }

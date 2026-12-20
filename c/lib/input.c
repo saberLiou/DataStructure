@@ -31,7 +31,7 @@ int input_number(char *description, char error[])
 
 int *input_two_numbers(char *description, char error[])
 {
-	int *numbers = malloc(2 * sizeof(int));
+	int *numbers;
 	char first_number_input[MAX_INPUT], second_number_input[MAX_INPUT];
 
 	printf("%s", description);
@@ -44,6 +44,7 @@ int *input_two_numbers(char *description, char error[])
 		exit(1);
 	}
 
+	numbers = malloc(2 * sizeof(int));
 	numbers[0] = atoi(first_number_input);
 	numbers[1] = atoi(second_number_input);
 	return numbers;

@@ -15,6 +15,7 @@ int main(void)
 		"Enter two numbers (a and b) seperated by a space to calculate a to the power of b: ",
 		"Wrong number.\n");
 	int a = numbers[0], b = numbers[1];
+	free(numbers);
 	if (a == 0) {
 		printf("Number a must be positive integer.\n");
 	} else {
