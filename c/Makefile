@@ -48,9 +48,9 @@ LDFLAGS =
 LIBS =
 
 # Flags required to build this project; kept apart from CFLAGS/CPPFLAGS so
-# that overriding those does not break the build.
+# that overriding those does not break the build or silence the warnings.
 ALL_CPPFLAGS = -I$(srcdir)/include $(CPPFLAGS)
-ALL_CFLAGS = -MMD -MP $(CFLAGS)
+ALL_CFLAGS = -Wall -Wextra -MMD -MP $(CFLAGS)
 
 # ---------------------------------------------------------------------------
 # Sources

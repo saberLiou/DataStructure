@@ -7,7 +7,7 @@
 
 void print_integers(int array[], unsigned int array_length)
 {
-	int i;
+	unsigned int i;
 	for (i = 0; i < array_length; i++) {
 		printf("%d ", array[i]);
 	}
@@ -17,7 +17,7 @@ void print_integers(int array[], unsigned int array_length)
 void print_characters(char array[], unsigned int array_length,
 		      bool without_escape)
 {
-	int i;
+	unsigned int i;
 	for (i = 0; i < array_length; i++) {
 		if (without_escape && array[i] == '\0') {
 			break;
@@ -29,11 +29,11 @@ void print_characters(char array[], unsigned int array_length,
 
 char *array_to_set(char *list)
 {
-	unsigned long int list_length = strlen(list);
+	size_t list_length = strlen(list);
 	char *temp_set = malloc(list_length * sizeof(char));
 
 	bool in_set = false;
-	int i, j, set_length = 0;
+	size_t i, j, set_length = 0;
 	for (i = 0; i < list_length; i++) {
 		j = 0;
 		while (j < list_length && temp_set[j] != '\0') {

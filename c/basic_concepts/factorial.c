@@ -36,7 +36,8 @@ unsigned long long factorial_recursive(int n)
 
 unsigned long long factorial_iterative(int n)
 {
-	unsigned long long result = 1, i;
+	unsigned long long result = 1;
+	int i;
 
 	for (i = 1; i <= n; i++) {
 		result *= i;

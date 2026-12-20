@@ -30,7 +30,7 @@ int main(void)
 
 unsigned long long fibonacci_recursive(int n)
 {
-	return (n == 0 || n == 1) ? n
+	return (n == 0 || n == 1) ? (unsigned long long)n
 				  : fibonacci_recursive(n - 1) +
 					    fibonacci_recursive(n - 2);
 }
@@ -40,8 +40,8 @@ unsigned long long fibonacci_iterative(int n)
 	if (n == 0 || n == 1)
 		return n;
 
-	int first = 0, second = 1, i;
-	unsigned long long result;
+	unsigned long long first = 0, second = 1, result = 1;
+	int i;
 	for (i = 2; i <= n; i++) {
 		result = first + second;
 		first = second;
