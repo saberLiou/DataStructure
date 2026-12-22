@@ -24,7 +24,7 @@ Following the [GNU naming conventions](https://www.gnu.org/prep/standards/html_n
 
 ## Building and Running
 
-The code is built with `c/Makefile`, which follows the Makefile conventions of the [GNU Coding Standards](https://www.gnu.org/prep/standards/html_node/Makefile-Conventions.html). Compiled files go into `build/c/`, mirroring the source path (e.g. `build/c/basic_concepts/sum`); the source directory is never modified.
+The code is built with `c/Makefile`, which follows the Makefile conventions of the [GNU Coding Standards](https://www.gnu.org/prep/standards/html_node/Makefile-Conventions.html). Compiled files go into `build/c/`, mirroring the source path (e.g. `build/c/basic_concepts/sum`); the source directory is never modified. The code is compiled as C17 with GNU extensions (`-std=gnu17`).
 
 Run these from the project root (or drop `-C c` when inside `c/`):
 

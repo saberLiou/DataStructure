@@ -50,7 +50,7 @@ LIBS =
 # Flags required to build this project; kept apart from CFLAGS/CPPFLAGS so
 # that overriding those does not break the build or silence the warnings.
 ALL_CPPFLAGS = -I$(srcdir)/include $(CPPFLAGS)
-ALL_CFLAGS = -Wall -Wextra -MMD -MP $(CFLAGS)
+ALL_CFLAGS = -std=gnu17 -Wall -Wextra -MMD -MP $(CFLAGS)
 
 # ---------------------------------------------------------------------------
 # Sources
