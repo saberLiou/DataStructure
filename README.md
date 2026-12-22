@@ -1,6 +1,28 @@
-# Data Structure
+<h1 align="center">Data Structure</h1>
 
-Implement several concepts of data structure, organized by language.
+<p align="center">
+  Implement several concepts of data structure, organized by language.
+</p>
+
+<p align="center">
+  <a href="#languages">Languages</a> ·
+  <a href="#project-structure">Project Structure</a> ·
+  <a href="#docker">Docker</a> ·
+  <a href="#continuous-integration">Continuous Integration</a> ·
+  <a href="#adding-a-language">Adding a Language</a> ·
+  <a href="#agent-skills">Agent Skills</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/saberLiou/DataStructure/actions/workflows/c.yml"><img src="https://img.shields.io/github/actions/workflow/status/saberLiou/DataStructure/c.yml?branch=master&label=C&logo=github" alt="GitHub Actions CI: C" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-main.svg" alt="License: MIT" /></a>
+</p>
+
+<p align="center">
+  <a href="https://en.cppreference.com/w/c"><img src="https://img.shields.io/badge/C-17-A8B9CC?logo=c" alt="C17" /></a>
+  <a href="https://clang.llvm.org/docs/ClangFormat.html"><img src="https://img.shields.io/badge/ClangFormat-20.1.8-262D3A?logo=llvm" alt="ClangFormat 20.1.8" /></a>
+  <a href="https://docs.docker.com/compose/"><img src="https://img.shields.io/badge/Docker_Compose-2.27.2%2B-6172FF?logo=docker" alt="Docker Compose 2.27.2+" /></a>
+</p>
 
 ## Languages
 
